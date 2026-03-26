@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف سلمي | مصمم مواقع وقوائم إلكترونية ذكية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for smooth entrance -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#10b981', // Emerald 500
+                            DEFAULT: '#059669', // Emerald 600
+                            dark: '#047857', // Emerald 700
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #030712; /* Neutral 950 */
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6EE7B7 0%, #059669 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            right: 0;
+            background-color: #10b981;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-gray-100 antialiased selection:bg-brand selection:text-white">
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-gray-900/95 hidden flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button onclick="toggleMenu()" class="absolute top-6 left-6 text-white text-3xl">&times;</button>
+        <a href="#home" onclick="toggleMenu()" class="hover:text-brand-light transition">الرئيسية</a>
+        <a href="#services" onclick="toggleMenu()" class="hover:text-brand-light transition">خدماتي</a>
+        <a href="#portfolio" onclick="toggleMenu()" class="hover:text-brand-light transition">أعمالي</a>
+        <a href="https://wa.me/201050054997" class="bg-brand px-8 py-3 rounded-full text-white">ابدأ الآن</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-2xl px-6 flex justify-between items-center h-16 md:h-20 border-white/5">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-black text-white tracking-tighter">
+                        يوسف <span class="text-brand-light">سلمي</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="nav-link text-sm font-semibold transition">الرئيسية</a>
+                    <a href="#services" class="nav-link text-sm font-semibold transition">خدماتي</a>
+                    <a href="#why-me" class="nav-link text-sm font-semibold transition">لماذا أنا؟</a>
+                    <a href="#portfolio" class="nav-link text-sm font-semibold transition">أعمالي</a>
+                    <a href="https://wa.me/201050054997" target="_blank" class="bg-brand hover:bg-brand-dark text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-brand/20 active:scale-95">
+                        تواصل معي
+                    </a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button onclick="toggleMenu()" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Abstract Background Blobs -->
+        <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-brand/10 blur-[120px] rounded-full animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-blue-600/10 blur-[120px] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex-1 text-right animate__animated animate__fadeInRight">
+                    <div class="inline-flex items-center gap-2 bg-brand/10 border border-brand/20 text-brand-light px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-light opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-light"></span>
+                        </span>
+                        متاح للمشاريع الجديدة
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-[1.15]">
+                        حوّل علامتك إلى <br />
+                        <span class="gradient-text">تحفة رقمية</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-xl leading-relaxed">
+                        أساعد أصحاب الأعمال والمطاعم على التميز من خلال مواقع ويب سريعة وقوائم إلكترونية (QR Menu) تزيد من انبهار العملاء وتضاعف المبيعات.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://wa.me/201050054997" target="_blank" class="flex items-center gap-3 bg-brand hover:bg-brand-light text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all transform hover:-translate-y-1 shadow-2xl shadow-brand/30">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                            اطلب موقعك الآن
+                        </a>
+                        <a href="#portfolio" class="flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all">
+                            تصفح الأعمال
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex-1 relative animate__animated animate__fadeInLeft">
+                    <!-- Tech Illustration / Floating Elements -->
+                    <div class="relative z-10 animate-float">
+                        <div class="glass-card p-4 rounded-3xl border-white/10 shadow-2xl relative">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="تحليل بيانات الموقع" class="rounded-2xl shadow-inner grayscale-[0.2] hover:grayscale-0 transition-all duration-700">
+                            <!-- Floating Tag -->
+                            <div class="absolute -bottom-6 -right-6 glass-card p-4 rounded-2xl border-brand/30 animate-bounce">
+                                <div class="flex items-center gap-3">
+                                    <div class="bg-brand p-2 rounded-lg text-white">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 font-bold">نسبة الرضا</p>
+                                        <p class="text-lg font-black text-white">100%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 border-y border-white/5 bg-gray-900/30">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <p class="text-3xl md:text-4xl font-black text-brand-light mb-1">+50</p>
+                <p class="text-gray-500 font-bold">مشروع مكتمل</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-black text-brand-light mb-1">+30</p>
+                <p class="text-gray-500 font-bold">منيو إلكتروني</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-black text-brand-light mb-1">24/7</p>
+                <p class="text-gray-500 font-bold">دعم فني</p>
+            </div>
+            <div>
+                <p class="text-3xl md:text-4xl font-black text-brand-light mb-1">100%</p>
+                <p class="text-gray-500 font-bold">جودة الكود</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-white mb-4">خدمات <span class="text-brand-light">نصممها لك</span></h2>
+                <div class="h-1.5 w-24 bg-brand mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group relative p-1 bg-gradient-to-br from-white/10 to-transparent rounded-[2rem] overflow-hidden transition-all hover:scale-[1.02]">
+                    <div class="glass-card p-8 md:p-12 rounded-[1.9rem] h-full">
+                        <div class="w-16 h-16 bg-brand/20 rounded-2xl flex items-center justify-center text-brand-light text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">برمجة وتصميم المواقع</h3>
+                        <p class="text-gray-400 leading-relaxed text-lg">
+                            نحول رؤيتك إلى موقع حقيقي. نستخدم أحدث التقنيات لضمان السرعة، الأمان، والتوافق مع محركات البحث (SEO). سواء كان موقعاً تعريفياً لشركتك أو متجراً لبيع منتجاتك.
+                        </p>
+                        <ul class="mt-6 space-y-3 text-gray-300">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> سرعة تحميل فائقة</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> لوحة تحكم سهلة الاستخدام</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> حماية وتشفير SSL</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="group relative p-1 bg-gradient-to-br from-white/10 to-transparent rounded-[2rem] overflow-hidden transition-all hover:scale-[1.02]">
+                    <div class="glass-card p-8 md:p-12 rounded-[1.9rem] h-full">
+                        <div class="w-16 h-16 bg-brand/20 rounded-2xl flex items-center justify-center text-brand-light text-3xl mb-8 group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">المنيو الإلكتروني الذكي</h3>
+                        <p class="text-gray-400 leading-relaxed text-lg">
+                            وداعاً للمنيو الورقي وتكاليف الطباعة. منيو QR تفاعلي يتيح لزبائن مطعمك تصفح الوجبات بلمسة واحدة من هواتفهم مع إمكانية تحديث الأسعار والأصناف في أي وقت.
+                        </p>
+                        <ul class="mt-6 space-y-3 text-gray-300">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> صور عالية الجودة للأطباق</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> نظام طلبات متكامل</li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-brand text-xs"></i> متوافق مع كافة أحجام الشاشات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Me Section -->
+    <section id="why-me" class="py-24 bg-gray-950/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-4xl font-black text-white mb-8">لماذا تختار التعامل <br/><span class="text-brand-light">معي شخصياً؟</span></h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-brand-light">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">السرعة في التنفيذ</h4>
+                                <p class="text-gray-400">أدرك قيمة الوقت في التجارة، لذا ألتزم بجداول زمنية صارمة لتسليم مشروعك في أسرع وقت ممكن.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-brand-light">
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">دعم ما بعد البيع</h4>
+                                <p class="text-gray-400">أنا لست مجرد مبرمج ينتهي دوره بالتسليم، سأكون معك خطوة بخطوة لتدريبك وحل أي مشكلة تقنية تواجهك.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-brand-light">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">اهتمام دقيق بالتفاصيل</h4>
+                                <p class="text-gray-400">من تناسق الألوان إلى تجربة المستخدم (UX)، أهتم بكل تفصيلة صغيرة تجعل موقعك يبدو مذهلاً.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="relative p-4">
+                        <div class="absolute inset-0 bg-brand/20 blur-[80px] rounded-full"></div>
+                        <div class="glass-card p-2 rounded-3xl overflow-hidden relative border-white/10">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="عمل على اللابتوب" class="rounded-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl font-black text-white mb-2">معرض <span class="text-brand-light">الأعمال</span></h2>
+                    <p class="text-gray-400 text-lg">مشاريع تم تنفيذها بكل شغف ودقة</p>
+                </div>
+                <a href="https://wa.me/201050054997" class="text-brand-light font-bold hover:underline flex items-center gap-2 group">
+                    شاهد المزيد من المشاريع <i class="fas fa-arrow-left group-hover:-translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Project Card -->
+                <div class="group bg-gray-900 rounded-[2.5rem] overflow-hidden border border-white/5 transition-all hover:shadow-2xl hover:shadow-brand/10">
+                    <div class="aspect-video relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="مشروع باب الخلق" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-6 right-6 z-20">
+                            <span class="bg-brand text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">منيو ذكي</span>
+                        </div>
+                    </div>
+                    <div class="p-8 md:p-10">
+                        <h3 class="text-3xl font-bold text-white mb-4">مطعم وكافيه باب الخلق</h3>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            نظام منيو إلكتروني متكامل لمطعم باب الخلق، يضم أكثر من 10 تصنيفات للطعام والمشروبات، مع صور جذابة ونظام تنقل سريع يوفر أفضل تجربة للزبائن.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <a href="https://babelkhalq.github.io/babelkhalq_/" target="_blank" class="bg-white/5 hover:bg-brand text-white px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-3">
+                                <i class="fas fa-link"></i> معاينة المشروع
+                            </a>
+                            <div class="flex -space-x-3 space-x-reverse">
+                                <div class="w-10 h-10 rounded-full border-2 border-gray-900 bg-gray-800 flex items-center justify-center text-[10px] font-bold">HTML</div>
+                                <div class="w-10 h-10 rounded-full border-2 border-gray-900 bg-gray-800 flex items-center justify-center text-[10px] font-bold">CSS</div>
+                                <div class="w-10 h-10 rounded-full border-2 border-gray-900 bg-gray-800 flex items-center justify-center text-[10px] font-bold">JS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Project Placeholder -->
+                <div class="group bg-gray-900/40 rounded-[2.5rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center p-12 text-center hover:border-brand/40 transition-all">
+                    <div class="w-20 h-20 bg-brand/10 rounded-full flex items-center justify-center text-brand-light text-4xl mb-6 animate-pulse">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">مشروعك القادم هنا!</h3>
+                    <p class="text-gray-500 max-w-sm">
+                        لنبدأ العمل معاً على جعل فكرتك حقيقة ووضع بصمتك في الفضاء الرقمي.
+                    </p>
+                    <a href="https://wa.me/201050054997" class="mt-8 text-brand-light font-bold flex items-center gap-2 hover:scale-105 transition-transform">
+                        تواصل للبدء الآن <i class="fas fa-chevron-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 relative z-10 text-center">
+            <div class="glass-card p-12 md:p-20 rounded-[3rem] border-brand/20 relative overflow-hidden">
+                <!-- Background Glow -->
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-brand/30 blur-[100px] rounded-full"></div>
+                
+                <h2 class="text-4xl md:text-6xl font-black text-white mb-8 leading-tight">
+                    هل أنت مستعد <br/>للانطلاق <span class="text-brand-light underline decoration-brand/30">نحو القمة؟</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                    لا تضيع الوقت في البحث أكثر، احصل على حلول رقمية مصممة خصيصاً لتناسب احتياجاتك وتتفوق على منافسيك.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                    <a href="https://wa.me/201050054997" target="_blank" class="w-full sm:w-auto bg-[#25D366] hover:bg-[#1ebd5a] text-white px-10 py-5 rounded-[2rem] text-xl font-black flex items-center justify-center gap-3 transition-all transform hover:scale-105 shadow-2xl shadow-green-500/20">
+                        <i class="fab fa-whatsapp text-3xl"></i>
+                        راسلني واتساب
+                    </a>
+                    <a href="mailto:yo2732005@gmail.com" class="w-full sm:w-auto bg-white/5 hover:bg-white/10 text-white px-10 py-5 rounded-[2rem] text-xl font-black border border-white/10 flex items-center justify-center gap-3 transition-all">
+                        <i class="fas fa-envelope text-2xl text-brand-light"></i>
+                        البريد الإلكتروني
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center justify-center gap-4 text-gray-500 font-bold">
+                    <span class="w-8 h-[1px] bg-white/10"></span>
+                    أو اتصل مباشرة
+                    <span class="w-8 h-[1px] bg-white/10"></span>
+                </div>
+                <p class="mt-4 text-2xl font-black text-white" dir="ltr">+20 105 005 4997</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-right">
+            <div>
+                <a href="#" class="text-2xl font-black text-white">يوسف <span class="text-brand-light">سلمي</span></a>
+                <p class="mt-4 text-gray-500 max-w-xs leading-loose">شريكك التقني الموثوق لبناء مواقع ويب وقوائم إلكترونية بمعايير عالمية.</p>
+            </div>
+            
+            <div class="flex flex-col gap-4">
+                <p class="text-white font-bold">روابط سريعة</p>
+                <div class="flex gap-6 text-gray-400">
+                    <a href="#services" class="hover:text-brand transition">الخدمات</a>
+                    <a href="#portfolio" class="hover:text-brand transition">الأعمال</a>
+                    <a href="#why-me" class="hover:text-brand transition">عن يوسف</a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <p class="text-white font-bold">تابعني على</p>
+                <div class="flex justify-center md:justify-end gap-4">
+                    <a href="https://wa.me/201050054997" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="mailto:yo2732005@gmail.com" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-white/5 text-center">
+            <p class="text-gray-600 text-sm">
+                &copy; 2024 يوسف سلمي. جميع الحقوق محفوظة. تم تطوير الموقع بكل إتقان.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.querySelector('.glass-card').classList.add('bg-gray-900/90');
+                nav.querySelector('.glass-card').classList.add('shadow-2xl');
+            } else {
+                nav.classList.remove('py-2');
+                nav.querySelector('.glass-card').classList.remove('bg-gray-900/90');
+                nav.querySelector('.glass-card').classList.remove('shadow-2xl');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
